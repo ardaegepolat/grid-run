@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalUnsignedTypes::class)
+
 package com.kriagames.gridrun.engine
 
 /**
@@ -24,6 +26,19 @@ value class Bitboard(val bits: ULong = 0UL) {
     fun collidesWith(pieceMask: ULong): Boolean = (bits and pieceMask) != 0UL
 
     fun withPiece(pieceMask: ULong): Bitboard = Bitboard(bits or pieceMask)
+
+    /**
+     * Checks if there is at least one row or column with exactly 7 occupied cells (near-miss).
+     */
+    fun hasNearMissLine(): Boolean {
+        for (r in 0..7) {
+            if ((bits and ROW_MASKS[r]).countOneBits() == 7) return true
+        }
+        for (c in 0..7) {
+            if ((bits and COL_MASKS[c]).countOneBits() == 7) return true
+        }
+        return false
+    }
 
     /**
      * Evaluates and clears all completed rows and columns simultaneously in O(1).

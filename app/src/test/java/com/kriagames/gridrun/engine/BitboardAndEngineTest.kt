@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalUnsignedTypes::class)
+
 package com.kriagames.gridrun.engine
 
 import org.junit.Assert.assertEquals
@@ -16,7 +18,10 @@ class BitboardAndEngineTest {
     }
 
     @Test
-    fun bitboardCollisionAndLineClear() {
+    fun bitboardCollisionLineClearAndNearMiss() {
+        val nearMiss = Bitboard(Bitboard.ROW_MASKS[2] and (1UL shl (2 * 8 + 4)).inv())
+        assertTrue(nearMiss.hasNearMissLine())
+
         val board = Bitboard(Bitboard.ROW_MASKS[0] or Bitboard.COL_MASKS[0])
         assertTrue(board.isOccupied(0, 0))
         assertTrue(board.isOccupied(0, 7))
@@ -31,17 +36,17 @@ class BitboardAndEngineTest {
     }
 
     @Test
-    fun smartTrayGeneratesUniquePiecesAndGuaranteesFit() {
+    fun smartTrayGeneratesUniqueAndSolvablePieces() {
         val state = GameState.newGame()
         assertEquals(3, state.tray.count { it != null })
-        val ids = state.tray.mapNotNull { it?.id }.toSet()
+        val list = state.tray.filterNotNull()
+        val ids = list.map { it.id }.toSet()
         assertEquals(3, ids.size)
-        assertTrue(state.tray.any { it != null && it.canFitOnBoard(state.board) })
+        assertTrue(SmartTrayGenerator.isSequenceSolvable(state.board, list))
     }
 
     @Test
-    fun placingPieceScoresAndClearsRow() {
-        // Fill row 0 except col 7
+    fun placingPieceScoresClearsRowAndUpdatesStats() {
         val prefill = Bitboard(Bitboard.ROW_MASKS[0] and (1UL shl 7).inv())
         val dot = PieceCatalog.findById(0)!!
         val state = GameState(
@@ -51,9 +56,12 @@ class BitboardAndEngineTest {
         val outcome = state.placePiece(0, 0, 7)
         assertNotNull(outcome)
         assertEquals(1, outcome!!.linesCleared)
-        // 1 cell * 10 + 100 * (1 * 2 / 2) * 1 combo = 110
+        assertEquals(listOf(0), outcome.clearedRows)
+        assertTrue(outcome.clearedCols.isEmpty())
         assertEquals(110, outcome.scoreDelta)
         assertEquals(1, state.comboCount)
+        assertEquals(1, state.totalLinesCleared)
+        assertEquals(1, state.bestCombo)
         assertTrue(state.board.isEmpty)
     }
 }
