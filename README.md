@@ -1,66 +1,17 @@
-# Grid Run
+# Grid Run (v1.2.0)
 
-A fast, tactile 8x8 spatial puzzle game by **Kria Games**, built with **Rust** (Tauri v2) and **Vanilla Canvas** frontend.
+Native **Kotlin / Android** 8×8 spatial puzzle game by **Kria Games**.
 
----
+## Highlights
+- **Zero WebView / Native Kotlin:** Hardware-accelerated custom `Canvas` views with zero allocations during draw loops.
+- **64-bit Bitboard Engine:** `ULong` inline value class for `O(1)` collision detection and bitwise line clears.
+- **39 Polyomino Pieces + Smart Tray Director AI:** Full catalog (IDs 0–17, 19–39) with dynamic fill-ratio weighting, guaranteed solvability, and smart line-clear priority.
+- **Procedural Audio (`AudioTrack`):** Zero external sound files — soft pop, line clear explosion + arpeggio + sparkle, score absorb chime, game over chords, and ambient Lo-Fi Rhodes loop with 0–10 Music/SFX controls.
+- **3 Themes:** Modern Dark, Neon Cyber, and Classic.
+- **Persistent State:** Atomic JSON save preserving board, block colors, score, high score, combo streak, and active tray.
 
-## Features
-
-- **High-Performance Bitboard Engine:** 64-bit Bitboard (`u64`) with $O(1)$ collision detection and bitwise line clears.
-- **Dynamic Piece Catalog:** 35 balanced polyomino shapes including lines (1x1 to 5x1), squares (2x2, 3x3), corners, L & J formations, T-shapes, and Z/S twists.
-- **Fluid Floating Drag & Drop:** Dual-canvas architecture with authentic block colors and physical tactile depth.
-- **Juicy Audio & FX:** Procedural Web Audio engine with bubble pop SFX, arcade explosion chords, flying score energy orbs, and ambient Lo-Fi background music with 10-step stepped volume controls.
-- **Persistence:** Local atomic high-score and settings persistence across sessions.
-- **Cross-Platform:** Desktop (Windows, macOS, Linux) and Mobile (Android).
-
----
-
-## Project Structure
-
-```
-Grid Run/
-├── src/
-│   ├── index.html            # Main game view, splash screen, and settings
-│   ├── style.css             # Modern layout, Inter typography, animations
-│   ├── main.js               # Canvas renderer, SoundEngine, and IPC bridge
-│   ├── Kria-Games.png        # Studio splash logo
-│   ├── gridrun-loading.png   # Fullscreen loading visual
-│   └── gridrun.png           # App icon (1:1)
-├── src-tauri/
-│   ├── src/
-│   │   ├── bitboard.rs       # 64-bit Bitboard core
-│   │   ├── piece.rs          # Piece catalog and placement masks
-│   │   ├── state.rs          # GameState and scoring logic
-│   │   ├── storage.rs        # Local persistence manager
-│   │   ├── commands.rs       # Tauri IPC commands
-│   │   ├── lib.rs            # Application bootstrap & window icon setup
-│   │   └── main.rs           # Desktop entrypoint
-│   ├── Cargo.toml            # Rust dependencies & release profile
-│   └── tauri.conf.json       # Tauri v2 configuration
-├── package.json              # Scripts & dependencies
-└── vite.config.js            # Vite build configuration
-```
-
----
-
-## Getting Started
-
-### Development (Web Preview)
-```bash
-npm install
-npm run dev
-```
-
-### Development (Desktop App)
-```bash
-npm run tauri dev
-```
-
-### Production Build
-```bash
-# Frontend bundle
-npm run build
-
-# Desktop package
-npm run tauri build
+## Build & Run
+```powershell
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat assembleDebug
 ```

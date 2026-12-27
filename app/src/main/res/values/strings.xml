@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grid Run</string>
+    <string name="subtitle">SPATIAL PUZZLE</string>
+    <string name="by_studio">by Kria Games</string>
+    <string name="highest_score">HIGHEST SCORE</string>
+    <string name="play">Play</string>
+    <string name="settings">Settings</string>
+    <string name="settings_subtitle">GAME PREFERENCES</string>
+    <string name="back">Back</string>
+    <string name="music">Music</string>
+    <string name="effects">Effects</string>
+    <string name="theme">Theme</string>
+    <string name="best">BEST</string>
+    <string name="score">SCORE</string>
+    <string name="no_spaces_left">No spaces left!</string>
+    <string name="theme_modern_dark">Modern Dark</string>
+    <string name="theme_neon_cyber">Neon Cyber</string>
+    <string name="theme_classic">Classic</string>
+</resources>
